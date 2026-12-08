@@ -23,7 +23,7 @@ Item {
 
     property int value: 1
 
-    width: height * 20
+    width: height * 10
 
     Keys.onPressed: {
         if (api.keys.isRight(event) && !event.isAutoRepeat) {
