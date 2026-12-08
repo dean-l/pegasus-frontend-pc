@@ -46,6 +46,8 @@ struct General {
     int hide_delay_after_launch = 0; // seconds; negative: never hide
     bool show_missing_games = false;
     int ui_scale = 4;
+    QString cancel_action = QStringLiteral("main-menu");
+    bool quit_confirmation = false;
     QString locale;
     QString theme;
 

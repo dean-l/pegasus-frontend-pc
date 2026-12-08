@@ -91,7 +91,24 @@ FocusScope {
         SettingsEntry {
             label: QT_TR_NOOP("Settings UI scale")
             type: SettingsEntry.Type.Slider
-            selectValue: Internal.settings.uiScale
+            sliderValue: Internal.settings.uiScale
+            sliderSetter: (val) => Internal.settings.uiScale = val
+            section: "general"
+        },
+        SettingsEntry {
+            label: QT_TR_NOOP("On cancel behavior")
+            desc: QT_TR_NOOP("Choose what Cancel does on the main screen. Hold Cancel to open the main menu.")
+            type: SettingsEntry.Type.Select
+            selectBox: cancelActionBox
+            selectValue: root.cancelActionLabel(Internal.settings.cancelAction)
+            section: "general"
+        },
+        SettingsEntry {
+            label: QT_TR_NOOP("Quit confirmation")
+            desc: QT_TR_NOOP("Ask for confirmation when Cancel is configured to exit Pegasus.")
+            type: SettingsEntry.Type.Bool
+            boolValue: Internal.settings.quitConfirmation
+            boolSetter: (val) => Internal.settings.quitConfirmation = val
             section: "general"
         },
 
@@ -213,7 +230,8 @@ FocusScope {
             roleValue: SettingsEntry.Type.Slider
             SliderOption {
                 label: qsTr(model.label) + api.tr
-                value: model.selectValue
+                value: model.sliderValue
+                onValueEdited: model.sliderSetter(value)
                 enabled: model.enabled
             }
         }
@@ -268,6 +286,33 @@ FocusScope {
 
         onClose: options.focus = true
         onSelect: Internal.settings.locales.currentIndex = index
+    }
+    ListModel {
+        id: cancelActionModel
+        ListElement { name: QT_TR_NOOP("Main menu"); value: "main-menu" }
+        ListElement { name: QT_TR_NOOP("Shutdown"); value: "shutdown" }
+        ListElement { name: QT_TR_NOOP("Reboot"); value: "reboot" }
+        ListElement { name: QT_TR_NOOP("Exit"); value: "exit" }
+    }
+    function cancelActionIndex(action) {
+        for (let i = 0; i < cancelActionModel.count; i++) {
+            if (cancelActionModel.get(i).value === action)
+                return i;
+        }
+        return 0;
+    }
+    function cancelActionLabel(action) {
+        return qsTr(cancelActionModel.get(cancelActionIndex(action)).name) + api.tr;
+    }
+    MultivalueBox {
+        id: cancelActionBox
+        z: 3
+
+        model: cancelActionModel
+        index: root.cancelActionIndex(Internal.settings.cancelAction)
+
+        onClose: options.focus = true
+        onSelect: Internal.settings.cancelAction = cancelActionModel.get(index).value
     }
     // `value` is the delay in seconds, -1 means never hide
     ListModel {

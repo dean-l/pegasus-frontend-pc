@@ -158,6 +158,37 @@ void Settings::setUiScale(int new_val)
     emit uiScaleChanged();
 }
 
+void Settings::setCancelAction(const QString& new_val)
+{
+    if (new_val != QLatin1String("main-menu")
+        && new_val != QLatin1String("shutdown")
+        && new_val != QLatin1String("reboot")
+        && new_val != QLatin1String("exit"))
+    {
+        Log::warning(LOGMSG("Invalid cancel action `%1`").arg(new_val));
+        return;
+    }
+
+    if (new_val == AppSettings::general.cancel_action)
+        return;
+
+    AppSettings::general.cancel_action = new_val;
+    AppSettings::save_config();
+
+    emit cancelActionChanged();
+}
+
+void Settings::setQuitConfirmation(bool new_val)
+{
+    if (new_val == AppSettings::general.quit_confirmation)
+        return;
+
+    AppSettings::general.quit_confirmation = new_val;
+    AppSettings::save_config();
+
+    emit quitConfirmationChanged();
+}
+
 QStringList Settings::gameDirs() const
 {
     QSet<QString> dirset;

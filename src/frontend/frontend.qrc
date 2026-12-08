@@ -32,6 +32,7 @@
         <file>assets/gamepad/x360/x.png</file>
         <file>assets/gamepad/x360/y.png</file>
         <file>dialogs/GenericOkCancelDialog.qml</file>
+        <file>dialogs/QuitConfirmationDialog.qml</file>
         <file>dialogs/RebootDialog.qml</file>
         <file>dialogs/ShutdownDialog.qml</file>
         <file>menu/common/MenuScreen.qml</file>

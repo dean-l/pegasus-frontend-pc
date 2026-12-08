@@ -24,6 +24,7 @@ FocusScope {
     property alias label: label.text
     property alias desc: description.text
     property alias value: slider.value
+    signal valueEdited(int value)
 
     property int fontSize: vpx(22)
     property int horizontalPadding: vpx(30)
@@ -76,6 +77,14 @@ FocusScope {
         }
     }
 
+    MouseArea {
+        id: mouseArea
+        anchors.fill: parent
+        hoverEnabled: true
+        onClicked: slider.forceActiveFocus()
+        cursorShape: Qt.PointingHandCursor
+    }
+
     Slider {
         id: slider
 
@@ -86,13 +95,6 @@ FocusScope {
         anchors.verticalCenter: parent.verticalCenter
 
         height: fontSize * 1.15
-    }
-
-    MouseArea {
-        id: mouseArea
-        anchors.fill: parent
-        hoverEnabled: true
-        onClicked: toggle.checked = !toggle.checked
-        cursorShape: Qt.PointingHandCursor
+        onValueEdited: root.valueEdited(value)
     }
 }

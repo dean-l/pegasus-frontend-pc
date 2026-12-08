@@ -54,6 +54,12 @@ class Settings : public QObject {
     Q_PROPERTY(int uiScale
                READ uiScale WRITE setUiScale
                NOTIFY uiScaleChanged)
+    Q_PROPERTY(QString cancelAction
+               READ cancelAction WRITE setCancelAction
+               NOTIFY cancelActionChanged)
+    Q_PROPERTY(bool quitConfirmation
+               READ quitConfirmation WRITE setQuitConfirmation
+               NOTIFY quitConfirmationChanged)
     Q_PROPERTY(QStringList gameDirs READ gameDirs NOTIFY gameDirsChanged)
     Q_PROPERTY(QStringList androidGrantedDirs READ androidGrantedDirs NOTIFY androidDirsChanged)
 
@@ -87,6 +93,12 @@ public:
     int uiScale() const { return AppSettings::general.ui_scale; }
     void setUiScale(int);
 
+    QString cancelAction() const { return AppSettings::general.cancel_action; }
+    void setCancelAction(const QString&);
+
+    bool quitConfirmation() const { return AppSettings::general.quit_confirmation; }
+    void setQuitConfirmation(bool);
+
     QStringList gameDirs() const;
     Q_INVOKABLE void addGameDir(const QString&);
     Q_INVOKABLE void removeGameDirs(const QVariantList&);
@@ -104,6 +116,8 @@ signals:
     void hideDelayAfterLaunchChanged();
     void showMissingGamesChanged();
     void uiScaleChanged();
+    void cancelActionChanged();
+    void quitConfirmationChanged();
     void gameDirsChanged();
     void androidDirsChanged();
     void providerReloadingRequested();

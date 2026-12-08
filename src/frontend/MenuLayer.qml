@@ -79,7 +79,8 @@ FocusScope {
 
     MainMenuPanel {
         id: menuPanel
-        anchors.left: parent.right
+        anchors.right: parent.right
+        anchors.rightMargin: -width
 
         focus: true
 
@@ -99,7 +100,8 @@ FocusScope {
 
         width: parent.width
         height: parent.height
-        anchors.left: menuPanel.right
+        anchors.right: parent.right
+        anchors.rightMargin: -width
 
         enabled: focus
         onFocusChanged: if (item) item.focus = focus;
@@ -123,23 +125,20 @@ FocusScope {
     states: [
         State {
             name: "menu"
-            AnchorChanges {
+            PropertyChanges {
                 target: menuPanel;
-                anchors.left: undefined
-                anchors.right: parent.right;
+                anchors.rightMargin: 0
             }
         },
         State {
             name: "sub"
-            AnchorChanges {
+            PropertyChanges {
                 target: menuPanel;
-                anchors.left: undefined
-                anchors.right: subscreen.left
+                anchors.rightMargin: parent.width
             }
-            AnchorChanges {
+            PropertyChanges {
                 target: subscreen;
-                anchors.left: undefined
-                anchors.right: parent.right
+                anchors.rightMargin: 0
             }
         }
     ]
@@ -152,14 +151,18 @@ FocusScope {
     transitions: [
         Transition {
             from: ""; to: "menu"
-            AnchorAnimation {
+            NumberAnimation {
+                target: menuPanel
+                property: "anchors.rightMargin"
                 duration: 225
                 easing { type: Easing.Bezier; bezierCurve: bezierDecelerate }
             }
         },
         Transition {
             from: "menu"; to: ""
-            AnchorAnimation {
+            NumberAnimation {
+                target: menuPanel
+                property: "anchors.rightMargin"
                 duration: 200
                 easing { type: Easing.Bezier; bezierCurve: bezierSharp }
             }
@@ -167,14 +170,30 @@ FocusScope {
         },
         Transition {
             from: "menu"; to: "sub"
-            AnchorAnimation {
+            NumberAnimation {
+                target: menuPanel
+                property: "anchors.rightMargin"
+                duration: 425
+                easing { type: Easing.Bezier; bezierCurve: bezierStandard }
+            }
+            NumberAnimation {
+                target: subscreen
+                property: "anchors.rightMargin"
                 duration: 425
                 easing { type: Easing.Bezier; bezierCurve: bezierStandard }
             }
         },
         Transition {
             from: "sub"; to: "menu"
-            AnchorAnimation {
+            NumberAnimation {
+                target: menuPanel
+                property: "anchors.rightMargin"
+                duration: 425
+                easing { type: Easing.Bezier; bezierCurve: bezierStandard }
+            }
+            NumberAnimation {
+                target: subscreen
+                property: "anchors.rightMargin"
                 duration: 425
                 easing { type: Easing.Bezier; bezierCurve: bezierStandard }
             }

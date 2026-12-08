@@ -36,6 +36,9 @@ QtObject {
     property Item selectBox
     property string selectValue
 
+    property int sliderValue
+    property var sliderSetter: (val) => {}
+
     property var buttonAction
 
     property bool enabled: true

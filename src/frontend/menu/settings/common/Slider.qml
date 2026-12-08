@@ -22,26 +22,68 @@ Item {
     id: root
 
     property int value: 1
+    signal valueEdited(int value)
 
     width: height * 10
+
+    readonly property real thumbTravel: width - thumb.width
+
+    function boundedValue(value) {
+        return Math.max(1, Math.min(7, Math.round(value)));
+    }
+
+    function valueAt(x) {
+        if (thumbTravel <= 0)
+            return 1;
+
+        var position = (x - thumb.width * 0.5) / thumbTravel;
+        return boundedValue(1 + Math.max(0, Math.min(1, position)) * 6);
+    }
+
+    function editValue(value) {
+        var nextValue = boundedValue(value);
+        if (nextValue !== root.value)
+            root.valueEdited(nextValue);
+    }
 
     Keys.onPressed: {
         if (api.keys.isRight(event) && !event.isAutoRepeat) {
             event.accepted = true;
-            value = value + 1;
+            editValue(value + 1);
         }
-        if (api.keys.isLeft(event) && !event.isAutoRepeat) {
+        else if (api.keys.isLeft(event) && !event.isAutoRepeat) {
             event.accepted = true;
-            value = value - 1;
+            editValue(value - 1);
         }
     }
 
 
-    MouseArea {
-        id: mouseArea
+    Rectangle {
+        id: track
 
-        anchors.fill: parent
-        onClicked: toggle();
+        width: root.thumbTravel
+        height: parent.height * 0.1
+        radius: height * 0.5
+
+        color: "#bbb"
+        opacity: 0.5
+
+        anchors.centerIn: parent
+    }
+
+    Repeater {
+        model: 7
+
+        Rectangle {
+            readonly property real tickSize: root.height * 0.16
+
+            width: tickSize
+            height: tickSize
+            radius: tickSize * 0.5
+            x: root.height * 0.5 + index * root.thumbTravel / 6 - width * 0.5
+            anchors.verticalCenter: parent.verticalCenter
+            color: "#bbb"
+        }
     }
 
     Rectangle {
@@ -50,22 +92,15 @@ Item {
         width: parent.height
         height: parent.height
         radius: height * 0.5
+        x: (root.boundedValue(root.value) - 1) * root.thumbTravel / 6
 
-        color: "#bbb"
-
-        anchors.left: parent.left
+        color: root.activeFocus ? "#3aa" : "#bbb"
     }
 
-    Rectangle {
-        id: track
-
-        width: parent.width
-        height: parent.height * 0.1
-        radius: height * 0.5
-
-        color: "#bbb"
-        opacity: 0.3
-
-        anchors.centerIn: parent
+    MouseArea {
+        anchors.fill: parent
+        onPressed: root.editValue(root.valueAt(mouse.x))
+        onPositionChanged: if (pressed) root.editValue(root.valueAt(mouse.x))
+        cursorShape: Qt.PointingHandCursor
     }
 }

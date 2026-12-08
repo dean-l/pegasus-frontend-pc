@@ -76,6 +76,90 @@ Window {
         anchors.fill: parent
         enabled: focus
 
+        property bool cancelPressActive: false
+        property bool cancelLongPressTriggered: false
+
+        function performCancelAction() {
+            switch (Internal.settings.cancelAction) {
+            case "shutdown":
+                if (Internal.meta.allowShutdown) {
+                    powerDialog.source = "dialogs/ShutdownDialog.qml";
+                    powerDialog.focus = true;
+                } else {
+                    mainMenu.focus = true;
+                }
+                break;
+            case "reboot":
+                if (Internal.meta.allowReboot) {
+                    powerDialog.source = "dialogs/RebootDialog.qml";
+                    powerDialog.focus = true;
+                } else {
+                    mainMenu.focus = true;
+                }
+                break;
+            case "exit":
+                if (!Internal.meta.allowAppClose) {
+                    mainMenu.focus = true;
+                } else if (Internal.settings.quitConfirmation) {
+                    exitConfirmation.source = "dialogs/QuitConfirmationDialog.qml";
+                    exitConfirmation.focus = true;
+                } else {
+                    theme.source = "";
+                    Internal.system.quit();
+                }
+                break;
+            default:
+                mainMenu.focus = true;
+                break;
+            }
+        }
+
+        Keys.priority: Keys.BeforeItem
+        Keys.onPressed: {
+            if (!api.keys.isCancel(event) || !theme.activeFocus)
+                return;
+
+            event.accepted = true;
+            if (event.isAutoRepeat)
+                return;
+
+            cancelPressActive = true;
+            cancelLongPressTriggered = false;
+            cancelLongPress.restart();
+        }
+        Keys.onReleased: {
+            if (api.keys.isCancel(event) && event.isAutoRepeat) {
+                event.accepted = true;
+                return;
+            }
+
+            if (!cancelPressActive || !api.keys.isCancel(event))
+                return;
+
+            event.accepted = true;
+            cancelPressActive = false;
+            cancelLongPress.stop();
+
+            if (cancelLongPressTriggered) {
+                cancelLongPressTriggered = false;
+                return;
+            }
+
+            performCancelAction();
+        }
+
+        Timer {
+            id: cancelLongPress
+            interval: 700
+            onTriggered: {
+                if (!content.cancelPressActive)
+                    return;
+
+                content.cancelLongPressTriggered = true;
+                mainMenu.focus = true;
+            }
+        }
+
         Loader {
             id: theme
             anchors.fill: parent
@@ -96,11 +180,9 @@ Window {
             onApiThemePathChanged: source = Qt.binding(getThemeFile)
 
             Keys.onPressed: {
-                if (api.keys.isCancel(event) || api.keys.isMenu(event)) {
+                if (api.keys.isMenu(event)) {
                     event.accepted = true;
                     mainMenu.focus = true;
-                    //theme.source = "";
-                    //Internal.system.quit();
                 }
 
                 if (event.key === Qt.Key_F5) {
@@ -176,6 +258,23 @@ Window {
     Connections {
         target: powerDialog.item
         function onCancel() { content.focus = true; }
+    }
+
+    Loader {
+        id: exitConfirmation
+        anchors.fill: parent
+    }
+    Connections {
+        target: exitConfirmation.item
+        function onAccept() {
+            exitConfirmation.source = "";
+            theme.source = "";
+            Internal.system.quit();
+        }
+        function onCancel() {
+            exitConfirmation.source = "";
+            content.focus = true;
+        }
     }
 
 

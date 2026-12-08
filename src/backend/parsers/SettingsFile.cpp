@@ -82,6 +82,9 @@ ConfigEntryMaps::ConfigEntryMaps()
         { QStringLiteral("scan-on-launch"), GeneralOption::SCAN_ON_LAUNCH },
         { QStringLiteral("hide-delay-after-launch"), GeneralOption::HIDE_DELAY_AFTER_LAUNCH },
         { QStringLiteral("show-missing-games"), GeneralOption::SHOW_MISSING_GAMES },
+        { QStringLiteral("ui-scale"), GeneralOption::UI_SCALE },
+        { QStringLiteral("cancel-action"), GeneralOption::CANCEL_ACTION },
+        { QStringLiteral("quit-confirmation"), GeneralOption::QUIT_CONFIRMATION },
         { QStringLiteral("locale"), GeneralOption::LOCALE },
         { QStringLiteral("theme"), GeneralOption::THEME },
     }
@@ -203,6 +206,26 @@ void LoadContext::handle_general_attrib(const size_t lineno, const QString& key,
             break;
         case ConfigEntryGeneralOption::SHOW_MISSING_GAMES:
             if (!store_bool_maybe(val, AppSettings::general.show_missing_games))
+                log_needs_bool(lineno, key);
+            break;
+        case ConfigEntryGeneralOption::UI_SCALE:
+            if (!store_int_maybe(val, AppSettings::general.ui_scale))
+                log_needs_int(lineno, key);
+            break;
+        case ConfigEntryGeneralOption::CANCEL_ACTION:
+            if (val == QLatin1String("main-menu")
+                || val == QLatin1String("shutdown")
+                || val == QLatin1String("reboot")
+                || val == QLatin1String("exit"))
+            {
+                AppSettings::general.cancel_action = val;
+            }
+            else {
+                log_error(lineno, LOGMSG("invalid value for option `%1`").arg(key));
+            }
+            break;
+        case ConfigEntryGeneralOption::QUIT_CONFIRMATION:
+            if (!store_bool_maybe(val, AppSettings::general.quit_confirmation))
                 log_needs_bool(lineno, key);
             break;
         case ConfigEntryGeneralOption::LOCALE:
@@ -340,6 +363,9 @@ void SaveContext::print_general(QTextStream& stream) const
         { GeneralOption::SCAN_ON_LAUNCH, AppSettings::general.scan_on_launch ? STR_TRUE : STR_FALSE },
         { GeneralOption::HIDE_DELAY_AFTER_LAUNCH, QString::number(AppSettings::general.hide_delay_after_launch) },
         { GeneralOption::SHOW_MISSING_GAMES, AppSettings::general.show_missing_games ? STR_TRUE : STR_FALSE },
+        { GeneralOption::UI_SCALE, QString::number(AppSettings::general.ui_scale) },
+        { GeneralOption::CANCEL_ACTION, AppSettings::general.cancel_action },
+        { GeneralOption::QUIT_CONFIRMATION, AppSettings::general.quit_confirmation ? STR_TRUE : STR_FALSE },
         { GeneralOption::LOCALE, AppSettings::general.locale },
         { GeneralOption::THEME, theme_path },
     };
