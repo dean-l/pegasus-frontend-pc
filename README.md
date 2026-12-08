@@ -1,9 +1,11 @@
 # Pegasus Frontend PC Fork - For a better PC experience
 
 Small changes for Pegasus' setting to allow it to behave closer to a Windows application
-- Smaller setting text size
-- Toggle for auto shutdown/exit
-- Toggle for confirm on close
+- Adjustable UI scale for smaller/larger displays
+- Selectable back button behaviour - Skip the menu and immediately exit/shutdown/reboot
+- Confirmation on exit
+
+  
 
 ![screenshot](etc/promo/screenshot_alpha10.jpg)
 
