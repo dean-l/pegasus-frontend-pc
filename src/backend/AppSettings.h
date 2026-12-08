@@ -45,6 +45,7 @@ struct General {
     bool scan_on_launch = true;
     int hide_delay_after_launch = 0; // seconds; negative: never hide
     bool show_missing_games = false;
+    int ui_scale = 4;
     QString locale;
     QString theme;
 

@@ -88,6 +88,12 @@ FocusScope {
             boolSetter: (val) => Internal.settings.fullscreen = val
             section: "general"
         },
+        SettingsEntry {
+            label: QT_TR_NOOP("Settings UI scale")
+            type: SettingsEntry.Type.Slider
+            selectValue: Internal.settings.uiScale
+            section: "general"
+        },
 
         SettingsEntry {
             label: QT_TR_NOOP("Change controls...")
@@ -200,6 +206,15 @@ FocusScope {
                 label: qsTr(model.label) + api.tr
                 value: model.selectValue
                 onActivate: model.selectBox.focus = true
+            }
+        }
+
+        DelegateChoice {
+            roleValue: SettingsEntry.Type.Slider
+            SliderOption {
+                label: qsTr(model.label) + api.tr
+                value: model.selectValue
+                enabled: model.enabled
             }
         }
     }

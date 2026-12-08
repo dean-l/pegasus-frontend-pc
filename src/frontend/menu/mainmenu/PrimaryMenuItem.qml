@@ -21,5 +21,5 @@ GenericMenuItem {
     z: 1000
     activeColor: "#555"
     inactiveColor: "#333"
-    textSizePx: vpx(50)
+    textSizePx: vpx(12*Internal.settings.uiScale)
 }

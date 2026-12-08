@@ -147,6 +147,16 @@ void Settings::setShowMissingGames(bool new_val)
 
     emit showMissingGamesChanged();
 }
+void Settings::setUiScale(int new_val)
+{
+    if (new_val == AppSettings::general.ui_scale)
+        return;
+
+    AppSettings::general.ui_scale = new_val;
+    AppSettings::save_config();
+
+    emit uiScaleChanged();
+}
 
 QStringList Settings::gameDirs() const
 {

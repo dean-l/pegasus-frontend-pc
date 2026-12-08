@@ -21,7 +21,8 @@ QtObject {
     enum Type {
         Bool,
         Button,
-        Select
+        Select,
+        Slider
     }
 
     required property string label

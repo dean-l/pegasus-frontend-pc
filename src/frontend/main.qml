@@ -99,6 +99,8 @@ Window {
                 if (api.keys.isCancel(event) || api.keys.isMenu(event)) {
                     event.accepted = true;
                     mainMenu.focus = true;
+                    //theme.source = "";
+                    //Internal.system.quit();
                 }
 
                 if (event.key === Qt.Key_F5) {

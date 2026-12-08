@@ -22,7 +22,7 @@ import QtQuick 2.8
 FocusScope {
     id: root
 
-    width: vpx(350)
+    width: vpx(90*Internal.settings.uiScale)
     height: parent.height
     visible: x < parent.width && 0 < x + width
     enabled: focus

@@ -20,6 +20,6 @@ import QtQuick 2.8
 GenericMenuItem {
     activeColor: "#777"
     inactiveColor: "#222"
-    textSizePx: vpx(35)
+    textSizePx: vpx(10*Internal.settings.uiScale)
     selected: focus
 }
