@@ -5,7 +5,9 @@ Small changes for Pegasus' setting to allow it to behave closer to a Windows app
 - Selectable back button behaviour - Skip the menu and immediately exit/shutdown/reboot
 - Confirmation on exit
 
-  
+<img width="2082" height="1138" alt="image" src="https://github.com/user-attachments/assets/cd2e091c-9156-4386-9d2b-e93fdea56b70" />
+
+---
 
 ![screenshot](etc/promo/screenshot_alpha10.jpg)
 
